@@ -2,7 +2,7 @@
   "name": "wm-wp-base-theme",
   "version": "1.0.0",
   "description": "A modern WordPress base theme with Tailwind CSS, GSAP, TypeScript, and SCSS",
-  "author": "Working Model",
+  "author": "Working Model Inc",
   "license": "MIT",
   "scripts": {
     "dev": "vite",
