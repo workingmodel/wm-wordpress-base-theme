@@ -1,0 +1,14 @@
+/**
+ * Gutter Patterns
+ * 
+ * Left and right background gutters with diagonal stripe patterns.
+ */
+
+.gutter-pattern {
+  @include gutter-pattern(45deg);
+}
+
+.gutter-pattern-right {
+  @include gutter-pattern(-45deg);
+}
+

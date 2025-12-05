@@ -1,0 +1,120 @@
+/**
+ * SCSS Mixins
+ * 
+ * Reusable mixins for common patterns.
+ */
+
+@mixin responsive-font-size($mobile, $desktop) {
+  font-size: $mobile;
+  
+  @media (min-width: $breakpoint-md) {
+    font-size: $desktop;
+  }
+}
+
+@mixin blueprint-corner($position) {
+  position: absolute;
+  background: var(--pattern-fg);
+  pointer-events: none;
+  
+  @if $position == 'top-left-v' {
+    top: -11px;
+    left: -1px;
+    width: 1px;
+    height: 10px;
+  }
+  
+  @if $position == 'top-left-h' {
+    top: -1px;
+    left: -11px;
+    width: 10px;
+    height: 1px;
+  }
+  
+  @if $position == 'top-right-v' {
+    top: -11px;
+    right: -1px;
+    width: 1px;
+    height: 10px;
+  }
+  
+  @if $position == 'top-right-h' {
+    top: -1px;
+    right: -11px;
+    width: 10px;
+    height: 1px;
+  }
+  
+  @if $position == 'bottom-left-v' {
+    bottom: -11px;
+    left: -1px;
+    width: 1px;
+    height: 10px;
+  }
+  
+  @if $position == 'bottom-left-h' {
+    bottom: -1px;
+    left: -11px;
+    width: 10px;
+    height: 1px;
+  }
+  
+  @if $position == 'bottom-right-v' {
+    bottom: -11px;
+    right: -1px;
+    width: 1px;
+    height: 10px;
+  }
+  
+  @if $position == 'bottom-right-h' {
+    bottom: -1px;
+    right: -11px;
+    width: 10px;
+    height: 1px;
+  }
+}
+
+@mixin gutter-pattern($angle: 45deg) {
+  background-image: repeating-linear-gradient(
+    $angle,
+    var(--pattern-fg) 0,
+    var(--pattern-fg) 0.5px,
+    transparent 0.5px,
+    transparent 7px,
+    var(--pattern-fg) 7px,
+    var(--pattern-fg) 7.5px,
+    transparent 7.5px,
+    transparent 14px
+  );
+  background-size: 9.9px 9.9px;
+  background-attachment: fixed;
+}
+
+@mixin separator-pattern {
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      var(--pattern-fg) 0,
+      var(--pattern-fg) 0.5px,
+      transparent 0.5px,
+      transparent 7px,
+      var(--pattern-fg) 7px,
+      var(--pattern-fg) 7.5px,
+      transparent 7.5px,
+      transparent 14px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      var(--pattern-fg) 0,
+      var(--pattern-fg) 0.5px,
+      transparent 0.5px,
+      transparent 7px,
+      var(--pattern-fg) 7px,
+      var(--pattern-fg) 7.5px,
+      transparent 7.5px,
+      transparent 14px
+    );
+  background-size: 9.9px 9.9px, 9.9px 9.9px;
+  background-attachment: fixed;
+}
+

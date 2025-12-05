@@ -1,0 +1,36 @@
+/**
+ * Main Stylesheet
+ * 
+ * This is the main entry point for all styles.
+ * Tailwind directives are processed first, then custom SCSS.
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+// Import configuration
+@import 'config/variables';
+@import 'config/mixins';
+
+// Import base styles
+@import 'base/reset';
+@import 'base/typography';
+@import 'base/utilities';
+
+// Import components
+@import 'components/blueprint-border';
+@import 'components/gutters';
+@import 'components/separators';
+@import 'components/buttons';
+@import 'components/forms';
+
+// Import layout
+@import 'layout/header';
+@import 'layout/footer';
+@import 'layout/content';
+
+// Import WordPress specific
+@import 'wordpress/editor';
+@import 'wordpress/blocks';
+

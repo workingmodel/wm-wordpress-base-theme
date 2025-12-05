@@ -1,0 +1,10 @@
+/**
+ * Separator Patterns
+ * 
+ * Full-width horizontal dividers with crosshatch pattern.
+ */
+
+.separator-pattern {
+  @include separator-pattern;
+}
+

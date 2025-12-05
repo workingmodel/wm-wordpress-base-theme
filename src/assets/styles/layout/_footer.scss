@@ -1,0 +1,56 @@
+/**
+ * Footer Styles
+ */
+
+.site-footer {
+  padding: 2rem 0;
+  border-top: 1px solid var(--pattern-fg);
+  margin-top: 4rem;
+}
+
+.site-info {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+#footer-menu {
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+}
+
+.footer-logo-treatment {
+  margin-top: 2rem;
+  
+  p {
+    margin: 0;
+    color: rgba(0, 0, 0, 0.6);
+  }
+  
+  a {
+    display: block;
+    transition: opacity 0.3s ease;
+    
+    &:hover {
+      opacity: 0.7;
+    }
+    
+    &:focus {
+      outline: 2px solid var(--pattern-fg);
+      outline-offset: 2px;
+    }
+  }
+  
+  img {
+    display: block;
+  }
+}
+

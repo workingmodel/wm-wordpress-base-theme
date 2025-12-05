@@ -1,0 +1,63 @@
+/**
+ * Blueprint Border Component
+ * 
+ * Technical blueprint-style borders with corner extensions.
+ */
+
+.blueprint-border {
+  position: relative;
+  border: 1px solid var(--pattern-fg);
+  padding: $box-padding;
+  transition: transform 0.3s ease-in-out;
+  
+  &:hover:not(.no-hover) {
+    transform: scale(1.05);
+    transform-origin: center;
+  }
+  
+  &.no-hover:hover,
+  &.no-hover.group:hover {
+    box-shadow: none;
+    transform: none;
+    transition: none;
+  }
+}
+
+.blueprint-corner {
+  position: absolute;
+  background: var(--pattern-fg);
+  pointer-events: none;
+}
+
+.blueprint-corner-top-left-v {
+  @include blueprint-corner('top-left-v');
+}
+
+.blueprint-corner-top-left-h {
+  @include blueprint-corner('top-left-h');
+}
+
+.blueprint-corner-top-right-v {
+  @include blueprint-corner('top-right-v');
+}
+
+.blueprint-corner-top-right-h {
+  @include blueprint-corner('top-right-h');
+}
+
+.blueprint-corner-bottom-left-v {
+  @include blueprint-corner('bottom-left-v');
+}
+
+.blueprint-corner-bottom-left-h {
+  @include blueprint-corner('bottom-left-h');
+}
+
+.blueprint-corner-bottom-right-v {
+  @include blueprint-corner('bottom-right-v');
+}
+
+.blueprint-corner-bottom-right-h {
+  @include blueprint-corner('bottom-right-h');
+}
+

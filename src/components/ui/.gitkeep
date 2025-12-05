@@ -1,0 +1,10 @@
+# Shadcn UI Components
+# 
+# Install components using:
+# npx shadcn-ui@latest add [component-name]
+# 
+# Example:
+# npx shadcn-ui@latest add button
+# npx shadcn-ui@latest add card
+# npx shadcn-ui@latest add dialog
+

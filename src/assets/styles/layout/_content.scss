@@ -1,0 +1,79 @@
+/**
+ * Content Area Styles
+ */
+
+.site-main {
+  padding: 2rem 0;
+  min-height: 60vh;
+}
+
+.page-header {
+  margin-bottom: 2rem;
+  
+  .page-title {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.archive-description {
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.post {
+  margin-bottom: 3rem;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.entry-header {
+  margin-bottom: 1.5rem;
+}
+
+.entry-title {
+  margin-bottom: 0.5rem;
+  
+  a {
+    &:hover {
+      color: $color-yellow-accent;
+    }
+  }
+}
+
+.entry-meta {
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.6);
+  margin-bottom: 1rem;
+}
+
+.entry-content {
+  margin-bottom: 1.5rem;
+  
+  p {
+    margin-bottom: 1rem;
+  }
+  
+  h2, h3, h4 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+}
+
+.entry-footer {
+  font-size: 0.875rem;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.posts-navigation {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--pattern-fg);
+  
+  .nav-links {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}
+

@@ -1,0 +1,22 @@
+/**
+ * WordPress Editor Styles
+ */
+
+.wp-block {
+  max-width: 1200px;
+}
+
+.wp-block-group {
+  margin-bottom: 2rem;
+}
+
+.wp-block-heading {
+  font-family: $font-stack-headline;
+  font-weight: $font-weight-regular;
+}
+
+.wp-block-paragraph {
+  font-family: $font-stack-text;
+  font-weight: $font-weight-light;
+}
+

@@ -1,0 +1,58 @@
+/**
+ * Typography Styles
+ */
+
+body {
+  font-family: $font-stack-text;
+  font-weight: $font-weight-light;
+  line-height: 1.5;
+  color: $color-black;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-stack-headline;
+  font-weight: $font-weight-regular;
+  line-height: 1.2;
+  margin: 0 0 1rem;
+}
+
+h1 {
+  @include responsive-font-size(36px, 60px);
+}
+
+h2 {
+  @include responsive-font-size(30px, 48px);
+}
+
+h3 {
+  @include responsive-font-size(24px, 30px);
+}
+
+h4 {
+  @include responsive-font-size(20px, 24px);
+}
+
+h5 {
+  @include responsive-font-size(18px, 20px);
+}
+
+h6 {
+  @include responsive-font-size(16px, 18px);
+}
+
+p {
+  margin: 0 0 1rem;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+a {
+  transition: color 0.3s ease;
+  
+  &:hover {
+    color: $color-yellow-accent;
+  }
+}
+

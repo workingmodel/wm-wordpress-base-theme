@@ -1,0 +1,21 @@
+/*
+Theme Name: WM Base Theme
+Theme URI: https://github.com/workingmodel/wm-wp-base-theme
+Author: Working Model Inc
+Author URI: https://workingmodel.co
+Description: A modern WordPress base theme with Tailwind CSS, GSAP, TypeScript, and SCSS. Built for performance and developer experience.
+Version: 1.0.0
+License: MIT
+License URI: https://opensource.org/licenses/MIT
+Text Domain: wm-base-theme
+Requires at least: 6.0
+Requires PHP: 8.0
+Tags: custom-theme, tailwind, gsap, typescript, scss, modern
+*/
+
+/* 
+ * This file is required by WordPress for theme identification.
+ * All styles are compiled from SCSS and Tailwind CSS.
+ * See src/assets/styles/main.scss for the main stylesheet.
+ */
+
