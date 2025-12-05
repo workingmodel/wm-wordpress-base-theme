@@ -17,6 +17,13 @@
 <?php wp_body_open(); ?>
 
 <div id="page" class="site">
+  <?php
+  // Left and right background gutters with diagonal stripe patterns
+  ?>
+  <div class="fixed top-0 bottom-0 left-0 w-12 border-x border-x-[var(--pattern-fg)] gutter-pattern z-0" aria-hidden="true"></div>
+  <div class="fixed top-0 bottom-0 right-0 w-12 border-x border-x-[var(--pattern-fg)] gutter-pattern-right z-0" aria-hidden="true"></div>
+  
+  <div class="main-content-wrapper">
   <header id="masthead" class="site-header">
     <div class="container">
       <?php

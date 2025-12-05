@@ -4,7 +4,7 @@
  * This file is the main entry point for all frontend JavaScript.
  */
 
-import { initGSAP } from './gsap/init';
+import { initGSAP, ScrollTrigger } from './gsap/init';
 import { initAnimations } from './animations';
 import { initComponents } from './components';
 
@@ -18,11 +18,8 @@ document.addEventListener('DOMContentLoaded', () => {
 // Initialize GSAP ScrollTrigger on load
 window.addEventListener('load', () => {
   // Refresh ScrollTrigger after all content is loaded
-  if (typeof gsap !== 'undefined' && gsap.registerPlugin) {
-    const ScrollTrigger = gsap.plugins.scrollTrigger;
-    if (ScrollTrigger) {
-      ScrollTrigger.refresh();
-    }
+  if (ScrollTrigger) {
+    ScrollTrigger.refresh();
   }
 });
 

@@ -17,8 +17,8 @@ export function initForms(): void {
   // Add real-time validation
   const inputs = document.querySelectorAll('input[required], textarea[required]');
   inputs.forEach((input) => {
-    input.addEventListener('blur', validateField);
-    input.addEventListener('input', clearFieldError);
+    input.addEventListener('blur', (e) => validateField(e as FocusEvent));
+    input.addEventListener('input', (e) => clearFieldError(e));
   });
 }
 
@@ -43,7 +43,9 @@ function validateForm(form: HTMLFormElement): boolean {
   let isValid = true;
 
   inputs.forEach((input) => {
-    if (!validateField({ target: input } as FocusEvent)) {
+    const fakeEvent = new FocusEvent('blur', { bubbles: false, cancelable: true });
+    Object.defineProperty(fakeEvent, 'target', { value: input, enumerable: true });
+    if (!validateField(fakeEvent)) {
       isValid = false;
     }
   });
@@ -61,7 +63,9 @@ function validateField(e: FocusEvent): boolean {
   if (!isValid) {
     showFieldError(field);
   } else {
-    clearFieldError({ target: field } as Event);
+    const fakeEvent = new Event('input', { bubbles: true, cancelable: true });
+    Object.defineProperty(fakeEvent, 'target', { value: field, enumerable: true });
+    clearFieldError(fakeEvent);
   }
 
   return isValid;
@@ -109,8 +113,8 @@ function submitForm(form: HTMLFormElement): void {
   }
 
   // Use WordPress AJAX if available
-  if (typeof wmTheme !== 'undefined' && wmTheme.ajaxUrl) {
-    fetch(wmTheme.ajaxUrl, {
+  if (typeof window.wmTheme !== 'undefined' && window.wmTheme?.ajaxUrl) {
+    fetch(window.wmTheme.ajaxUrl, {
       method: 'POST',
       body: formData,
     })

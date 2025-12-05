@@ -9,16 +9,18 @@ get_header();
 ?>
 
 <main id="main" class="site-main">
-  <?php
-  if (have_posts()) {
-    while (have_posts()) {
-      the_post();
-      get_template_part('src/templates/content', get_post_type());
+  <div class="container">
+    <?php
+    if (have_posts()) {
+      while (have_posts()) {
+        the_post();
+        get_template_part('src/templates/content', get_post_type());
+      }
+    } else {
+      get_template_part('src/templates/content', 'none');
     }
-  } else {
-    get_template_part('src/templates/content', 'none');
-  }
-  ?>
+    ?>
+  </div>
 </main>
 
 <?php

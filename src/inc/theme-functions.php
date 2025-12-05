@@ -75,7 +75,27 @@ function wm_esc($data) {
 }
 
 /**
- * Get Working Model logo URL
+ * Get Working Model logo SVG (inline)
+ *
+ * @param int $width Logo width in pixels.
+ * @param int $height Logo height in pixels.
+ * @return string SVG markup.
+ */
+function wm_get_logo_svg($width = 48, $height = 48) {
+  // Working Model logo SVG - replace with actual logo SVG path if available
+  return sprintf(
+    '<svg width="%d" height="%d" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M12 12h24v24H12V12z" stroke="currentColor" stroke-width="2" fill="none"/>
+      <path d="M18 18h12v12H18V18z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      <path d="M24 6v36M6 24h36" stroke="currentColor" stroke-width="1" opacity="0.3"/>
+    </svg>',
+    $width,
+    $height
+  );
+}
+
+/**
+ * Get Working Model logo URL (fallback for external file)
  *
  * @return string Logo URL.
  */
@@ -98,12 +118,18 @@ function wm_get_website_url() {
  * @param array $args Optional arguments.
  */
 function wm_footer_logo($args = array()) {
+  // Check if SVG file exists, otherwise use inline SVG
+  $logo_path = WM_THEME_PATH . '/imgs/wm-logo-blk.svg';
+  $use_inline_svg = !file_exists($logo_path);
+  
   $defaults = array(
     'show_text' => true,
-    'text' => 'Brought to you by',
-    'logo_url' => wm_get_logo_url(),
+    'text' => 'Brought to you by Working Model Inc',
     'link_url' => wm_get_website_url(),
     'logo_size' => 'w-12',
+    'use_inline_svg' => $use_inline_svg,
+    'logo_width' => 48,
+    'logo_height' => 48,
   );
   
   $args = wp_parse_args($args, $defaults);
@@ -111,11 +137,19 @@ function wm_footer_logo($args = array()) {
   ?>
   <div class="footer-logo-treatment">
     <?php if ($args['show_text']) { ?>
-      <p class="text-base md:text-sm text-center mt-[60px]"><?php echo esc_html($args['text']); ?></p>
+      <p class="text-base md:text-sm text-center mt-[60px]">
+        <a href="<?php echo esc_url($args['link_url']); ?>" target="_blank" rel="noopener noreferrer" class="link-highlight">
+          <?php echo esc_html($args['text']); ?>
+        </a>
+      </p>
     <?php } ?>
-    <a href="<?php echo esc_url($args['link_url']); ?>" target="_blank" rel="noopener noreferrer" class="block <?php echo esc_attr($args['logo_size']); ?> mx-auto mt-5">
-      <img src="<?php echo esc_url($args['logo_url']); ?>" alt="Working Model Logo" class="<?php echo esc_attr($args['logo_size']); ?> mx-auto" />
-    </a>
+    <div class="block <?php echo esc_attr($args['logo_size']); ?> mx-auto mt-5">
+      <?php if ($args['use_inline_svg']) { ?>
+        <?php echo wm_get_logo_svg($args['logo_width'], $args['logo_height']); ?>
+      <?php } else { ?>
+        <img src="<?php echo esc_url(wm_get_logo_url()); ?>" alt="Working Model Logo" class="<?php echo esc_attr($args['logo_size']); ?> mx-auto" />
+      <?php } ?>
+    </div>
   </div>
   <?php
 }

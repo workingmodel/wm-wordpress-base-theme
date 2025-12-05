@@ -139,6 +139,46 @@ function wm_enqueue_admin_assets($hook) {
 add_action('admin_enqueue_scripts', 'wm_enqueue_admin_assets');
 
 /**
+ * Add favicon links
+ */
+function wm_add_favicon() {
+  $favicon_path = WM_THEME_URI . '/imgs/favicons';
+  
+  // Check if favicon files exist and add them
+  $favicon_ico = WM_THEME_PATH . '/imgs/favicons/favicon.ico';
+  $favicon_png = WM_THEME_PATH . '/imgs/favicons/favicon.png';
+  $favicon_svg = WM_THEME_PATH . '/imgs/favicons/favicon.svg';
+  $apple_touch = WM_THEME_PATH . '/imgs/favicons/apple-touch-icon.png';
+  
+  // Standard favicon
+  if (file_exists($favicon_ico)) {
+    echo '<link rel="icon" type="image/x-icon" href="' . esc_url($favicon_path . '/favicon.ico') . '">' . "\n";
+  }
+  
+  // PNG favicon (modern browsers)
+  if (file_exists($favicon_png)) {
+    echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url($favicon_path . '/favicon.png') . '">' . "\n";
+  }
+  
+  // SVG favicon (modern browsers)
+  if (file_exists($favicon_svg)) {
+    echo '<link rel="icon" type="image/svg+xml" href="' . esc_url($favicon_path . '/favicon.svg') . '">' . "\n";
+  }
+  
+  // Apple Touch Icon
+  if (file_exists($apple_touch)) {
+    echo '<link rel="apple-touch-icon" sizes="180x180" href="' . esc_url($favicon_path . '/apple-touch-icon.png') . '">' . "\n";
+  }
+  
+  // Web manifest (optional)
+  $manifest = WM_THEME_PATH . '/imgs/favicons/site.webmanifest';
+  if (file_exists($manifest)) {
+    echo '<link rel="manifest" href="' . esc_url($favicon_path . '/site.webmanifest') . '">' . "\n";
+  }
+}
+add_action('wp_head', 'wm_add_favicon', 1);
+
+/**
  * Include theme files
  */
 require_once WM_THEME_PATH . '/src/inc/theme-functions.php';

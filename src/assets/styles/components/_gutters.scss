@@ -6,9 +6,33 @@
 
 .gutter-pattern {
   @include gutter-pattern(45deg);
+  background-attachment: fixed;
 }
 
 .gutter-pattern-right {
   @include gutter-pattern(-45deg);
+  background-attachment: fixed;
+}
+
+// Main content wrapper with gutter spacing
+.main-content-wrapper {
+  position: relative;
+  z-index: 10;
+  margin-left: 48px; // ml-12 equivalent
+  margin-right: 48px; // mr-12 equivalent
+  
+  // Responsive: Remove gutters and margins on mobile
+  @media (max-width: 767px) {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+// Responsive: Hide gutters on mobile
+@media (max-width: 767px) {
+  .gutter-pattern,
+  .gutter-pattern-right {
+    display: none;
+  }
 }
 

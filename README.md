@@ -66,9 +66,10 @@ This will:
 ### 4. WordPress Setup
 
 1. Copy the theme folder to your WordPress `wp-content/themes/` directory
-2. Activate the theme in WordPress admin
-3. Configure your menus in **Appearance > Menus**
-4. Customize theme options (if using ACF)
+2. Add `screenshot.png` (1200x900px) to theme root for theme preview (optional)
+3. Activate the theme in WordPress admin
+4. Configure your menus in **Appearance > Menus**
+5. Customize theme options (if using ACF)
 
 ## Project Structure
 

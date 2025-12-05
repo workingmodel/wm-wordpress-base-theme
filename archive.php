@@ -9,25 +9,27 @@ get_header();
 ?>
 
 <main id="main" class="site-main">
-  <header class="page-header">
+  <div class="container">
+    <header class="page-header">
+      <?php
+      the_archive_title('<h1 class="page-title">', '</h1>');
+      the_archive_description('<div class="archive-description">', '</div>');
+      ?>
+    </header>
+
     <?php
-    the_archive_title('<h1 class="page-title">', '</h1>');
-    the_archive_description('<div class="archive-description">', '</div>');
-    ?>
-  </header>
+    if (have_posts()) {
+      while (have_posts()) {
+        the_post();
+        get_template_part('src/templates/content', get_post_type());
+      }
 
-  <?php
-  if (have_posts()) {
-    while (have_posts()) {
-      the_post();
-      get_template_part('src/templates/content', get_post_type());
+      the_posts_navigation();
+    } else {
+      get_template_part('src/templates/content', 'none');
     }
-
-    the_posts_navigation();
-  } else {
-    get_template_part('src/templates/content', 'none');
-  }
-  ?>
+    ?>
+  </div>
 </main>
 
 <?php

@@ -24,6 +24,7 @@
       ?>
     </div>
   </footer>
+  </div><!-- .relative z-10 ml-12 mr-12 -->
 </div><!-- #page -->
 
 <?php wp_footer(); ?>

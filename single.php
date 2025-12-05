@@ -9,12 +9,14 @@ get_header();
 ?>
 
 <main id="main" class="site-main">
-  <?php
-  while (have_posts()) {
-    the_post();
-    get_template_part('src/templates/content', 'single');
-  }
-  ?>
+  <div class="container">
+    <?php
+    while (have_posts()) {
+      the_post();
+      get_template_part('src/templates/content', 'single');
+    }
+    ?>
+  </div>
 </main>
 
 <?php
