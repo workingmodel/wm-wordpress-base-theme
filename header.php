@@ -42,23 +42,50 @@
       }
       ?>
 
-      <button
-        data-dark-toggle
-        class="dark-mode-toggle"
-        aria-pressed="false"
-        aria-label="Switch to dark mode"
-        type="button"
-      ></button>
+      <div class="site-header__controls">
+        <button
+          data-dark-toggle
+          class="dark-mode-toggle"
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+          type="button"
+        ></button>
 
-      <nav id="site-navigation" class="main-navigation">
+        <button
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          aria-label="<?php esc_attr_e( 'Open navigation', 'wm-base-theme' ); ?>"
+          type="button"
+        >
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+          <span class="nav-toggle__bar"></span>
+        </button>
+      </div>
+
+      <nav id="site-navigation" class="main-navigation" aria-label="<?php esc_attr_e( 'Primary', 'wm-base-theme' ); ?>">
         <?php
-        wp_nav_menu(array(
+        wp_nav_menu( array(
           'theme_location' => 'primary',
-          'menu_id' => 'primary-menu',
-          'container' => false,
-        ));
+          'menu_id'        => 'primary-menu',
+          'container'      => false,
+        ) );
         ?>
       </nav>
+
+      <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true" aria-label="<?php esc_attr_e( 'Mobile navigation', 'wm-base-theme' ); ?>">
+        <div class="mobile-drawer__inner">
+          <?php
+          wp_nav_menu( array(
+            'theme_location' => 'primary',
+            'menu_id'        => 'mobile-menu',
+            'container'      => false,
+          ) );
+          ?>
+        </div>
+      </div>
+      <div class="mobile-drawer__overlay" aria-hidden="true"></div>
     </div>
   </header>
 

@@ -5,6 +5,14 @@
 .site-header {
   padding: 1rem 0;
   border-bottom: 1px solid var(--pattern-fg);
+  position: relative;
+  z-index: 100;
+
+  .container {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
 }
 
 .site-logo {
@@ -12,11 +20,18 @@
   font-weight: $font-weight-bold;
   font-size: 1.5rem;
   color: $color-black;
-  
+  margin-right: auto;
+
   &:hover {
     color: $color-yellow-accent;
   }
 }
+
+.dark .site-logo {
+  color: $color-white;
+}
+
+// ─── Desktop nav ──────────────────────────────────────────────────────────────
 
 .main-navigation {
   ul {
@@ -26,14 +41,135 @@
     display: flex;
     gap: 2rem;
   }
-  
+
   a {
     font-family: $font-stack-headline;
     font-weight: $font-weight-regular;
-    
+
     &:hover {
       color: $color-yellow-accent;
     }
   }
+
+  @media (max-width: #{$breakpoint-md}) {
+    display: none;
+  }
+}
+
+// ─── Header controls (dark toggle + hamburger) ────────────────────────────────
+
+.site-header__controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+// ─── Hamburger toggle ─────────────────────────────────────────────────────────
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 2rem;
+  height: 2rem;
+  background: none;
+  border: 1px solid var(--pattern-fg);
+  cursor: pointer;
+  padding: 0.35rem;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease;
+
+  @media (max-width: #{$breakpoint-md}) {
+    display: flex;
+  }
+
+  &__bar {
+    display: block;
+    width: 100%;
+    height: 1.5px;
+    background-color: $color-black;
+    transform-origin: center;
+    transition:
+      transform 0.3s ease,
+      opacity 0.2s ease;
+  }
+
+  // Animate to × when open
+  &.is-open {
+    .nav-toggle__bar:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-toggle__bar:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-toggle__bar:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+  }
+}
+
+.dark .nav-toggle__bar {
+  background-color: $color-white;
+}
+
+// ─── Mobile drawer ────────────────────────────────────────────────────────────
+
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 85vw);
+  background-color: $color-white;
+  border-left: 1px solid var(--pattern-fg);
+  z-index: 200;
+  visibility: hidden; // GSAP sets to visible on init
+  overflow-y: auto;
+
+  &__inner {
+    padding: 5rem 2rem 2rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  li {
+    border-bottom: 1px solid var(--pattern-fg);
+  }
+
+  a {
+    display: block;
+    padding: 1rem 0;
+    font-family: $font-stack-headline;
+    font-size: 1.25rem;
+    font-weight: $font-weight-regular;
+    color: $color-black;
+
+    &:hover {
+      color: $color-yellow-accent;
+    }
+  }
+}
+
+.dark .mobile-drawer {
+  background-color: $color-black;
+
+  a {
+    color: $color-white;
+  }
+}
+
+.mobile-drawer__overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 199;
+  display: none;
+}
+
+// Prevent body scroll when drawer is open
+body.drawer-open {
+  overflow: hidden;
 }
 
