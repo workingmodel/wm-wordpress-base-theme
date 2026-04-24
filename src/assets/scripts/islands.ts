@@ -11,12 +11,21 @@
  *   import { ExampleIsland } from '@/components/ExampleIsland';
  */
 
+import React from 'react';
 import { createRoot } from 'react-dom/client';
 
-// ─── Register island components here ────────────────────────────────────────
+// ─── Types ────────────────────────────────────────────────────────────────────
+
+type IslandProps = Record<string, unknown>;
+type IslandComponent = React.ComponentType<IslandProps>;
+type IslandModule = { default: IslandComponent };
+type IslandLoader = () => Promise<IslandModule>;
+type IslandRegistry = Record<string, IslandLoader>;
+
+// ─── Register island components here ─────────────────────────────────────────
 // import { ExampleIsland } from '@/components/ExampleIsland';
 
-const registry: Record<string, () => Promise<{ default: React.ComponentType<Record<string, unknown>> }>> = {
+const registry: IslandRegistry = {
   // 'ExampleIsland': () => import('@/components/ExampleIsland'),
 };
 
@@ -30,12 +39,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!name || !registry[name]) return;
 
     const rawProps = el.dataset.props;
-    const props = rawProps ? JSON.parse(rawProps) : {};
+    const props: IslandProps = rawProps ? (JSON.parse(rawProps) as IslandProps) : {};
 
     const { default: Component } = await registry[name]();
-    createRoot(el).render(
-      // @ts-expect-error — dynamic component, props typed at import site
-      <Component {...props} />
-    );
+    createRoot(el).render(React.createElement(Component, props));
   });
 });
