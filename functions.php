@@ -208,4 +208,5 @@ require_once WM_THEME_PATH . '/src/inc/acf-setup.php';
 require_once WM_THEME_PATH . '/src/inc/block-setup.php';
 require_once WM_THEME_PATH . '/src/inc/cpt-setup.php';
 require_once WM_THEME_PATH . '/src/inc/woocommerce-setup.php';
+require_once WM_THEME_PATH . '/src/inc/schema.php';
 
