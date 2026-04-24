@@ -15,6 +15,18 @@ function wm_acf_is_active() {
 }
 
 /**
+ * Point ACF JSON sync to src/acf-json/
+ */
+add_filter( 'acf/settings/save_json', function () {
+  return WM_THEME_PATH . '/src/acf-json';
+} );
+
+add_filter( 'acf/settings/load_json', function ( array $paths ): array {
+  $paths[] = WM_THEME_PATH . '/src/acf-json';
+  return $paths;
+} );
+
+/**
  * Register ACF options page
  */
 function wm_acf_options_page() {
