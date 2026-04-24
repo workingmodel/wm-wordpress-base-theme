@@ -5,6 +5,9 @@
   "author": "Working Model Inc",
   "license": "MIT",
   "scripts": {
+    "env:start": "wp-env start",
+    "env:stop": "wp-env stop",
+    "env:clean": "wp-env clean",
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
