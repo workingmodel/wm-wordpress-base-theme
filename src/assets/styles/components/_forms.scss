@@ -142,6 +142,60 @@ input[type='submit'] {
   color: #7b1a10;
 }
 
+// Search form
+.search-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+
+  &__input {
+    flex: 1;
+  }
+
+  &__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem;
+    background-color: $color-black;
+    color: $color-white;
+    border: 1px solid $color-black;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    flex-shrink: 0;
+
+    &:hover {
+      background-color: transparent;
+      color: $color-black;
+    }
+  }
+}
+
+// Comment form
+.comments-area {
+  margin-top: 3rem;
+  padding-top: 3rem;
+  border-top: 1px solid currentColor;
+}
+
+.comment-list {
+  list-style: none;
+  margin: 0 0 2rem;
+  padding: 0;
+
+  .comment {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+}
+
+.comment-form {
+  p {
+    margin-bottom: 1.25rem;
+  }
+}
+
 // Dark mode
 .dark {
   input[type='text'],
