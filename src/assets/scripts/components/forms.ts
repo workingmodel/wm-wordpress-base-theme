@@ -1,6 +1,6 @@
 /**
  * Form Components
- * 
+ *
  * Handles form validation, submission, and interactions.
  */
 
@@ -12,16 +12,16 @@ const formControllers = new WeakMap<HTMLFormElement, AbortController>();
 export function initForms(): void {
   const forms = document.querySelectorAll('form[data-wm-form]');
 
-  forms.forEach((form) => {
+  forms.forEach(form => {
     form.setAttribute('aria-live', 'polite');
     form.addEventListener('submit', handleFormSubmit);
   });
 
   // Add real-time validation
   const inputs = document.querySelectorAll('input[required], textarea[required]');
-  inputs.forEach((input) => {
-    input.addEventListener('blur', (e) => validateField(e as FocusEvent));
-    input.addEventListener('input', (e) => clearFieldError(e));
+  inputs.forEach(input => {
+    input.addEventListener('blur', e => validateField(e as FocusEvent));
+    input.addEventListener('input', e => clearFieldError(e));
   });
 }
 
@@ -30,7 +30,8 @@ export function initForms(): void {
  */
 function handleFormSubmit(e: Event): void {
   e.preventDefault();
-  const form = e.target as HTMLFormElement;
+  if (!(e.target instanceof HTMLFormElement)) return;
+  const form = e.target;
 
   if (validateForm(form)) {
     // Form is valid, proceed with submission
@@ -45,7 +46,7 @@ function validateForm(form: HTMLFormElement): boolean {
   const inputs = form.querySelectorAll('input[required], textarea[required]');
   let isValid = true;
 
-  inputs.forEach((input) => {
+  inputs.forEach(input => {
     const fakeEvent = new FocusEvent('blur', { bubbles: false, cancelable: true });
     Object.defineProperty(fakeEvent, 'target', { value: input, enumerable: true });
     if (!validateField(fakeEvent)) {
@@ -79,14 +80,14 @@ function validateField(e: FocusEvent): boolean {
  */
 function showFieldError(field: HTMLInputElement | HTMLTextAreaElement): void {
   field.classList.add('has-error');
-  
+
   let errorMessage = field.nextElementSibling;
   if (!errorMessage || !errorMessage.classList.contains('field-error')) {
     errorMessage = document.createElement('span');
     errorMessage.className = 'field-error';
     field.parentNode?.insertBefore(errorMessage, field.nextSibling);
   }
-  
+
   errorMessage.textContent = field.validationMessage || 'This field is required';
 }
 
@@ -96,7 +97,7 @@ function showFieldError(field: HTMLInputElement | HTMLTextAreaElement): void {
 function clearFieldError(e: Event): void {
   const field = e.target as HTMLInputElement | HTMLTextAreaElement;
   field.classList.remove('has-error');
-  
+
   const errorMessage = field.nextElementSibling;
   if (errorMessage && errorMessage.classList.contains('field-error')) {
     errorMessage.remove();
@@ -133,15 +134,15 @@ function submitForm(form: HTMLFormElement): void {
       body: formData,
       signal: controller.signal,
     })
-      .then((response) => response.json())
-      .then((data) => {
+      .then(response => response.json())
+      .then(data => {
         if (data.success) {
           showFormSuccess(form);
         } else {
           showFormError(form, data.data?.message || 'An error occurred');
         }
       })
-      .catch((error) => {
+      .catch(error => {
         if ((error as Error).name === 'AbortError') return;
         showFormError(form, 'Network error. Please try again.');
         console.error('Form submission error:', error);
@@ -166,7 +167,7 @@ function showFormSuccess(form: HTMLFormElement): void {
   successMessage.className = 'form-success';
   successMessage.textContent = 'Thank you! Your message has been sent.';
   form.insertBefore(successMessage, form.firstChild);
-  
+
   setTimeout(() => {
     successMessage.remove();
     form.reset();
@@ -181,9 +182,8 @@ function showFormError(form: HTMLFormElement, message: string): void {
   errorMessage.className = 'form-error';
   errorMessage.textContent = message;
   form.insertBefore(errorMessage, form.firstChild);
-  
+
   setTimeout(() => {
     errorMessage.remove();
   }, 5000);
 }
-

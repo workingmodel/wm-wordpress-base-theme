@@ -1,6 +1,6 @@
 /**
  * WordPress TypeScript Definitions
- * 
+ *
  * Type definitions for WordPress globals and functions.
  */
 
@@ -24,4 +24,3 @@ interface WordPressAjaxResponse {
 }
 
 export {};
-

@@ -79,7 +79,6 @@ Then copy the theme folder to `wp-content/themes/` and activate it in WordPress.
 │   │       ├── components/       # Component styles
 │   │       ├── layout/           # Header, footer, content
 │   │       └── wordpress/        # Block editor styles
-│   ├── blocks/                   # Custom ACF blocks (add per project)
 │   ├── components/
 │   │   └── ui/                   # Pre-installed Shadcn components
 │   │       ├── button.tsx

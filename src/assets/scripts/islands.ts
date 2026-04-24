@@ -34,7 +34,7 @@ const registry: IslandRegistry = {
 document.addEventListener('DOMContentLoaded', () => {
   const islands = document.querySelectorAll<HTMLElement>('[data-island]');
 
-  islands.forEach(async (el) => {
+  islands.forEach(async el => {
     const name = el.dataset.island;
     if (!name) return;
 
