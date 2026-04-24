@@ -1,306 +1,298 @@
 # WM WordPress Base Theme
 
-A modern, developer-friendly WordPress base theme built with **Tailwind CSS**, **GSAP**, **TypeScript**, and **SCSS**. Designed for performance, maintainability, and ease of use.
+A production-ready WordPress base theme built for modern development workflows. Ships with a Vite build pipeline, TypeScript, Tailwind CSS, GSAP, React islands (Shadcn UI), full Block Editor support, ACF page builder, WooCommerce templates, Schema.org structured data, and a one-command setup script.
 
 **Developed by [Working Model Inc](https://workingmodel.co)**
 
-## Features
-
-- 🚀 **Vite** - Lightning-fast build tool with HMR
-- 🎨 **Tailwind CSS** - Utility-first CSS framework
-- 🎭 **Shadcn UI** - Beautiful, accessible React components
-- ✨ **GSAP** - Professional animation library with ScrollTrigger
-- 📘 **TypeScript** - Type-safe JavaScript
-- ⚛️ **React** - Component library support
-- 🎯 **SCSS** - Enhanced CSS with variables and mixins
-- 🧱 **Gutenberg Blocks** - Custom block development setup
-- 🔧 **ACF Support** - Advanced Custom Fields integration
-- 📱 **Responsive** - Mobile-first design approach
-- ♿ **Accessible** - WCAG compliant structure
-- 🔒 **Secure** - WordPress coding standards
+---
 
 ## Requirements
 
-- **WordPress**: 6.0 or higher
-- **PHP**: 8.0 or higher
-- **Node.js**: 18.x or higher
-- **npm** or **yarn**
+- WordPress 6.0+
+- PHP 8.0+
+- Node.js 18+
 
 ## Quick Start
 
-### 1. Install Dependencies
-
 ```bash
-npm install
+npm run setup
 ```
 
-### 2. Development
+This single command will:
+- Prompt for a project name and rename the theme slug + text domain throughout
+- Copy `.env.example` → `.env`
+- Install all Node dependencies
+- Run the first production build
 
-Start the development server with hot module replacement:
+Then copy the theme folder to `wp-content/themes/` and activate it in WordPress.
 
-```bash
-npm run dev
-```
+---
 
-This will:
-- Watch for file changes
-- Compile TypeScript and SCSS
-- Enable hot module replacement (HMR)
-- Serve assets on `http://localhost:3000`
+## Scripts
 
-### 3. Build for Production
+| Command | Description |
+|---|---|
+| `npm run setup` | First-time project setup (rename, install, build) |
+| `npm run dev` | Start Vite dev server with HMR |
+| `npm run build` | Production build to `dist/` |
+| `npm run test` | Run Vitest unit tests |
+| `npm run test:watch` | Run tests in watch mode |
+| `npm run test:coverage` | Run tests with coverage report |
+| `npm run lint` | Lint TypeScript |
+| `npm run lint:fix` | Lint and auto-fix |
+| `npm run format` | Format with Prettier |
+| `npm run type-check` | TypeScript type check |
 
-Create optimized production assets:
-
-```bash
-npm run build
-```
-
-This will:
-- Compile and minify TypeScript
-- Process SCSS and Tailwind CSS
-- Generate source maps
-- Create versioned asset files
-- Output to `dist/` directory
-
-### 4. WordPress Setup
-
-1. Copy the theme folder to your WordPress `wp-content/themes/` directory
-2. Add `screenshot.png` (1200x900px) to theme root for theme preview (optional)
-3. Activate the theme in WordPress admin
-4. Configure your menus in **Appearance > Menus**
-5. Customize theme options (if using ACF)
+---
 
 ## Project Structure
 
 ```
-WM-WP-base-theme/
-├── dist/                      # Built assets (gitignored)
-├── node_modules/              # Dependencies (gitignored)
-├── src/                       # Source files
+├── bin/
+│   └── setup.sh                  # One-command setup script
+├── patterns/                     # Block Editor patterns (auto-registered)
+│   ├── hero.php
+│   ├── cards.php
+│   ├── cta-banner.php
+│   ├── testimonial.php
+│   ├── text-image.php
+│   └── section-divider.php
+├── woocommerce/                  # WooCommerce template overrides
+│   ├── archive-product.php
+│   ├── single-product.php
+│   ├── cart/cart.php
+│   └── checkout/form-checkout.php
+├── src/
+│   ├── acf-json/                 # ACF field group JSON (version-controlled)
 │   ├── assets/
-│   │   ├── scripts/          # TypeScript files
-│   │   │   ├── main.ts       # Main entry point
-│   │   │   ├── admin.ts      # Admin scripts
-│   │   │   ├── gsap/         # GSAP utilities
-│   │   │   ├── animations/  # Animation functions
-│   │   │   └── components/   # Component scripts
-│   │   └── styles/           # SCSS files
-│   │       ├── main.scss     # Main stylesheet
-│   │       ├── config/       # Variables & mixins
-│   │       ├── base/         # Base styles
-│   │       ├── components/   # Component styles
-│   │       ├── layout/       # Layout styles
-│   │       └── wordpress/    # WordPress-specific
-│   ├── inc/                  # PHP includes
-│   │   ├── theme-functions.php
-│   │   ├── acf-setup.php
-│   │   └── block-setup.php
-│   ├── templates/            # Template parts
-│   └── types/                # TypeScript definitions
-├── style.css                 # WordPress theme header
-├── functions.php             # Theme functions
-├── index.php                 # Main template
-├── package.json              # Node dependencies
-├── tsconfig.json             # TypeScript config
-├── vite.config.ts           # Vite configuration
-├── tailwind.config.js       # Tailwind config
-└── postcss.config.js        # PostCSS config
+│   │   ├── scripts/
+│   │   │   ├── main.ts           # Main JS entry point
+│   │   │   ├── admin.ts          # Admin JS entry point
+│   │   │   ├── islands.ts        # React island hydration entry
+│   │   │   ├── animations/       # GSAP scroll animations
+│   │   │   ├── components/       # Interactive components (forms, nav, dark mode)
+│   │   │   └── gsap/             # GSAP setup and utilities
+│   │   └── styles/
+│   │       ├── main.scss         # Main stylesheet entry
+│   │       ├── config/           # Variables and mixins
+│   │       ├── base/             # Reset, typography, utilities
+│   │       ├── components/       # Component styles
+│   │       ├── layout/           # Header, footer, content
+│   │       └── wordpress/        # Block editor styles
+│   ├── blocks/                   # Custom ACF blocks (add per project)
+│   ├── components/
+│   │   └── ui/                   # Pre-installed Shadcn components
+│   │       ├── button.tsx
+│   │       ├── card.tsx
+│   │       ├── badge.tsx
+│   │       ├── input.tsx
+│   │       └── dialog.tsx
+│   ├── inc/
+│   │   ├── theme-functions.php   # Helper functions
+│   │   ├── acf-setup.php         # ACF options page + JSON sync
+│   │   ├── block-setup.php       # Block categories and styles
+│   │   ├── cpt-setup.php         # Custom post type helpers
+│   │   ├── woocommerce-setup.php # WooCommerce support
+│   │   ├── schema.php            # Schema.org / JSON-LD output
+│   │   ├── react-islands.php     # React island PHP helper
+│   │   ├── performance.php       # Core Web Vitals defaults
+│   │   └── breadcrumbs.php       # Native PHP breadcrumbs
+│   ├── lib/
+│   │   └── utils.ts              # cn(), debounce(), formatDate()
+│   ├── templates/
+│   │   ├── acf-layouts/          # ACF flexible content layouts
+│   │   └── content-*.php         # Template parts
+│   └── types/                    # TypeScript definitions
+├── tests/                        # Vitest unit tests
+├── theme.json                    # Block Editor design tokens
+├── functions.php
+├── style.css
+├── page.php                      # Page template with ACF page builder loop
+└── .env.example                  # Environment variable reference
 ```
-
-## Development Workflow
-
-### TypeScript
-
-All TypeScript files are in `src/assets/scripts/`. The main entry point is `main.ts`.
-
-**Key Files:**
-- `main.ts` - Main initialization
-- `gsap/init.ts` - GSAP setup and utilities
-- `animations/index.ts` - Scroll-triggered animations
-- `components/` - Interactive components
-
-### SCSS & Tailwind
-
-Styles are organized in `src/assets/styles/`:
-
-- `main.scss` - Main entry point (imports all styles)
-- `config/` - Variables and mixins
-- `base/` - Reset, typography, utilities
-- `components/` - Reusable components
-- `layout/` - Header, footer, content areas
-
-**Tailwind Configuration:**
-Custom design tokens are defined in `tailwind.config.js` based on your style guide.
-
-### GSAP Animations
-
-GSAP is pre-configured with ScrollTrigger. Use the helper functions:
-
-```typescript
-import { animateOnScroll, gsap } from '@/assets/scripts/gsap/init';
-
-// Animate element on scroll
-animateOnScroll('.my-element', {
-  opacity: 1,
-  y: 0,
-  duration: 0.8,
-});
-```
-
-### WordPress Templates
-
-Templates follow WordPress hierarchy:
-- `index.php` - Fallback template
-- `single.php` - Single post template
-- `page.php` - Page template
-- `archive.php` - Archive template
-- `search.php` - Search results
-- `404.php` - Not found page
-
-Template parts are in `src/templates/`.
-
-## Customization
-
-### Design Tokens
-
-Edit design tokens in:
-- **SCSS**: `src/assets/styles/config/_variables.scss`
-- **Tailwind**: `tailwind.config.js`
-
-### Adding Components
-
-1. Create component SCSS in `src/assets/styles/components/`
-2. Import in `src/assets/styles/main.scss`
-3. Add component TypeScript in `src/assets/scripts/components/`
-4. Import in `src/assets/scripts/components/index.ts`
-
-### Custom Blocks
-
-Blocks are registered in `src/inc/block-setup.php`. To add a new block:
-
-1. Create block template in `src/blocks/[block-name]/`
-2. Register in `wm_register_blocks()` function
-3. Add block styles if needed
-
-### ACF Integration
-
-ACF helper functions are available:
-
-```php
-// Get field value with fallback
-$value = wm_get_field('field_name', 'default');
-
-// Get option field
-$option = wm_get_option('option_name', 'default');
-
-// Check if field exists
-if (wm_has_field('field_name')) {
-  // Field has value
-}
-```
-
-### Shadcn UI Components
-
-Shadcn UI is integrated and ready to use! Install components using the CLI:
-
-```bash
-npx shadcn-ui@latest add button
-npx shadcn-ui@latest add card
-npx shadcn-ui@latest add dialog
-```
-
-Components will be installed in `src/components/ui/` and can be used in:
-- **React-based Gutenberg blocks**
-- **Headless WordPress setups**
-- **Custom React components**
-
-**Using Shadcn UI components:**
-
-```tsx
-import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-
-function MyComponent() {
-  return (
-    <Card>
-      <Button>Click me</Button>
-    </Card>
-  );
-}
-```
-
-**Utility function for class merging:**
-
-```tsx
-import { cn } from '@/lib/utils';
-
-<div className={cn('base-class', condition && 'conditional-class')} />
-```
-
-**Available Shadcn UI design tokens:**
-- All Shadcn UI colors are available as Tailwind classes
-- Dark mode support included
-- CSS variables for easy theming
-- Fully accessible components
-
-For detailed Shadcn UI documentation, see [`_docs/SHADCN.md`](./_docs/SHADCN.md).
-
-## Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run lint` - Lint TypeScript files
-- `npm run lint:fix` - Fix linting issues
-- `npm run format` - Format code with Prettier
-- `npm run type-check` - Type check without emitting
-
-## Browser Support
-
-- Modern browsers (last 2 versions)
-- IE 11 support via `@vitejs/plugin-legacy` (can be removed if not needed)
-
-## Performance
-
-The theme is optimized for performance:
-
-- **Code splitting** - Separate entry points for main and admin
-- **Asset versioning** - Automatic cache busting via Vite manifest
-- **Minification** - Production builds are minified
-- **Source maps** - Available for debugging
-- **Tree shaking** - Unused code is removed
-
-## WordPress Coding Standards
-
-This theme follows:
-- [WordPress PHP Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/php/)
-- [WordPress JavaScript Coding Standards](https://developer.wordpress.org/coding-standards/wordpress-coding-standards/javascript/)
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## License
-
-MIT License - see LICENSE file for details
-
-## Support
-
-For issues and questions, please open an issue on GitHub.
-
-## Credits
-
-**Developed by [Working Model Inc](https://workingmodel.co)**
-
-Working Model Inc is a digital agency specializing in modern web development, WordPress solutions, and custom software development.
 
 ---
 
-**Version**: 1.0.0  
-**Last Updated**: 2024
+## Features
 
+### Block Editor
+
+`theme.json` exposes WM design tokens directly in the editor — color palette, font families, font sizes, and spacing scale. Six block patterns are auto-registered from the `patterns/` directory:
+
+- **Hero** — full-width heading + copy + dual CTA buttons
+- **Three Column Cards** — bordered feature grid
+- **CTA Banner** — dark background with yellow accent button
+- **Testimonial** — centered quote with rule framing
+- **Text + Image** — 50/50 two-column with CTA
+- **Section Divider** — ornamental dot separator
+
+Three block styles are registered: `core/button` outline, `core/separator` thick, `core/quote` plain.
+
+### ACF Page Builder
+
+`page.php` checks for a `page_builder` flexible content field and renders layouts from `src/templates/acf-layouts/`. Falls back to `the_content()` when ACF is inactive.
+
+Field group JSON lives in `src/acf-json/` and syncs automatically via the ACF sync screen.
+
+**Included layouts:** `hero`, `text_columns`, `image_text`, `cta_banner`
+
+### Custom Post Types
+
+`src/inc/cpt-setup.php` provides two helpers:
+
+```php
+// Register a CPT
+wm_register_cpt( 'project', 'Project', 'Projects' );
+
+// Register a taxonomy
+wm_register_taxonomy( 'project_type', 'Type', 'Types', ['project'] );
+```
+
+Both generate a full label set and sensible defaults. Pass an optional `$args` array to override anything. Add registrations to `wm_register_post_types()` in the same file.
+
+### WooCommerce
+
+Add `WooCommerce` and the theme is ready. Template overrides in `woocommerce/` cover the shop archive, single product, cart, and checkout — all with WC hooks intact. Styles are disabled by default so the theme's CSS takes full control.
+
+### Dark Mode
+
+A dark mode toggle is included in the header. It reads `prefers-color-scheme` on first visit, then persists to `localStorage`. All CSS custom properties support both modes via the `.dark` class on `<html>`.
+
+Toggle additional buttons anywhere by adding `data-dark-toggle` to any element.
+
+### React Islands
+
+Render a React component from PHP:
+
+```php
+wm_render_react_component( 'MyComponent', [ 'label' => 'Hello' ] );
+```
+
+Register the component in `src/assets/scripts/islands.ts`, call `wm_enqueue_islands()` in your template, and the island hydrates client-side with the provided props.
+
+Pre-installed Shadcn components in `src/components/ui/`:
+
+```tsx
+import { Button } from '@/components/ui/button';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Input } from '@/components/ui/input';
+import { Dialog, DialogTrigger, DialogContent, DialogTitle } from '@/components/ui/dialog';
+```
+
+### Schema.org / JSON-LD
+
+Structured data is injected automatically in `wp_head`:
+
+| Context | Schema types |
+|---|---|
+| Every page | `WebSite` |
+| Front page | `Organization` (with logo if set) |
+| Singular / archive / search | `BreadcrumbList` |
+| Single posts | `Article` (headline, dates, author, image) |
+
+### Breadcrumbs
+
+Call `wm_breadcrumbs()` anywhere in a template. Outputs an accessible `<nav>` with Schema.org `itemListElement` microdata. Handles posts (with category ancestors), pages (with parent pages), CPT archives, taxonomy/tag/author/date archives, search, and 404.
+
+```php
+wm_breadcrumbs(); // defaults
+wm_breadcrumbs(['sep' => '/', 'class' => 'my-breadcrumbs']); // custom
+```
+
+### Core Web Vitals
+
+- `loading="lazy"` and `decoding="async"` added automatically to archive thumbnails and `the_content()` images
+- Hero / LCP image gets `fetchpriority="high"` instead
+- `wm_preconnect_origins` filter lets you add `<link rel="preconnect">` hints for third-party domains
+
+### GSAP Animations
+
+ScrollTrigger is registered once in `src/assets/scripts/gsap/init.ts`. All animations respect `prefers-reduced-motion`.
+
+```typescript
+import { animateOnScroll } from '@/assets/scripts/animations';
+
+animateOnScroll('.my-element', { opacity: 1, y: 0, duration: 0.8 });
+```
+
+---
+
+## Configuration
+
+### Environment Variables
+
+Copy `.env.example` to `.env`:
+
+```bash
+VITE_PORT=3000
+VITE_HMR_HOST=localhost   # Set to your local domain if using Valet/DDEV/Lando
+```
+
+### Design Tokens
+
+Edit tokens in two places — they're kept in sync:
+
+- **SCSS variables**: `src/assets/styles/config/_variables.scss`
+- **Block Editor**: `theme.json` (palette, spacing, font sizes)
+
+### Adding a Block Pattern
+
+Create a PHP file in `patterns/` with the standard header:
+
+```php
+<?php
+/**
+ * Title: My Pattern
+ * Slug: wm-base-theme/my-pattern
+ * Categories: wm-blocks
+ */
+?>
+<!-- wp:paragraph -->
+<p>Pattern content here.</p>
+<!-- /wp:paragraph -->
+```
+
+WordPress 6.0+ registers it automatically.
+
+### Adding an ACF Layout
+
+1. Add a layout to `src/acf-json/group_wm_page_builder.json` (or use the ACF UI and sync)
+2. Create `src/templates/acf-layouts/your_layout.php`
+3. Use `wm_get_field()` to fetch field values inside the template
+
+### Preconnect Hints
+
+```php
+add_filter( 'wm_preconnect_origins', function ( array $origins ): array {
+  $origins[] = 'https://fonts.googleapis.com';
+  $origins[] = 'https://fonts.gstatic.com';
+  return $origins;
+} );
+```
+
+---
+
+## Testing
+
+```bash
+npm run test
+```
+
+Vitest runs 18 unit tests covering `cn()`, `debounce()`, form validation behaviour, dark mode toggle, and the `wmTheme` nonce guard. Tests use jsdom — no browser required.
+
+---
+
+## Browser Support
+
+Modern browsers (last 2 versions). IE 11 polyfills provided via `@vitejs/plugin-legacy` — remove from `vite.config.ts` if not needed.
+
+---
+
+## License
+
+MIT — see `LICENSE` for details.
+
+---
+
+**Working Model Inc** · [workingmodel.co](https://workingmodel.co)
