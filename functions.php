@@ -81,51 +81,32 @@ function wm_get_manifest(): ?array {
 function wm_enqueue_assets() {
   $manifest = wm_get_manifest();
 
-  // Enqueue main stylesheet
-  if ($manifest) {
-    // Check for styles entry point
-    $css_file = null;
-    if (isset($manifest['src/assets/styles/main.scss'])) {
-      $css_file = $manifest['src/assets/styles/main.scss'];
-    } elseif (isset($manifest['styles'])) {
-      $css_file = $manifest['styles'];
+  if (!$manifest) {
+    if (defined('WP_DEBUG') && WP_DEBUG) {
+      add_action('admin_notices', function () {
+        echo '<div class="notice notice-error"><p><strong>WM Theme:</strong> Asset manifest not found. Run <code>npm run build</code> to generate <code>dist/.vite/manifest.json</code>.</p></div>';
+      });
     }
-    
-    if ($css_file && isset($css_file['file'])) {
-      wp_enqueue_style(
-        'wm-main-style',
-        WM_THEME_URI . '/dist/' . $css_file['file'],
-        array(),
-        WM_THEME_VERSION
-      );
-    }
+    return;
   }
-  
-  // Fallback for development (if manifest doesn't exist or CSS not found)
-  if (!wp_style_is('wm-main-style', 'enqueued')) {
+
+  // Enqueue main stylesheet
+  $css_entry = $manifest['src/assets/styles/main.scss'] ?? null;
+  if ($css_entry && isset($css_entry['file'])) {
     wp_enqueue_style(
       'wm-main-style',
-      WM_THEME_URI . '/dist/css/styles.css',
+      WM_THEME_URI . '/dist/' . $css_entry['file'],
       array(),
       WM_THEME_VERSION
     );
   }
 
   // Enqueue main script
-  if ($manifest && isset($manifest['src/assets/scripts/main.ts'])) {
-    $js_file = $manifest['src/assets/scripts/main.ts'];
+  $js_entry = $manifest['src/assets/scripts/main.ts'] ?? null;
+  if ($js_entry && isset($js_entry['file'])) {
     wp_enqueue_script(
       'wm-main-script',
-      WM_THEME_URI . '/dist/' . $js_file['file'],
-      array(),
-      WM_THEME_VERSION,
-      true
-    );
-  } else {
-    // Fallback for development
-    wp_enqueue_script(
-      'wm-main-script',
-      WM_THEME_URI . '/dist/js/main.js',
+      WM_THEME_URI . '/dist/' . $js_entry['file'],
       array(),
       WM_THEME_VERSION,
       true
