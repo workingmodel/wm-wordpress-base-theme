@@ -28,13 +28,16 @@
     </div>
   </header>
 
-  <?php if (has_post_thumbnail() && !is_singular()) { ?>
+  <?php if ( has_post_thumbnail() && ! is_singular() ) : ?>
     <div class="post-thumbnail">
       <a href="<?php the_permalink(); ?>">
-        <?php the_post_thumbnail('large'); ?>
+        <?php the_post_thumbnail( 'large', [
+          'loading'  => 'lazy',
+          'decoding' => 'async',
+        ] ); ?>
       </a>
     </div>
-  <?php } ?>
+  <?php endif; ?>
 
   <div class="entry-content">
     <?php

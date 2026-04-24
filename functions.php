@@ -210,4 +210,5 @@ require_once WM_THEME_PATH . '/src/inc/cpt-setup.php';
 require_once WM_THEME_PATH . '/src/inc/woocommerce-setup.php';
 require_once WM_THEME_PATH . '/src/inc/schema.php';
 require_once WM_THEME_PATH . '/src/inc/react-islands.php';
+require_once WM_THEME_PATH . '/src/inc/performance.php';
 

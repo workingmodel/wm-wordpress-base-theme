@@ -22,11 +22,14 @@
     </div>
   </header>
 
-  <?php if (has_post_thumbnail()) { ?>
+  <?php if ( has_post_thumbnail() ) : ?>
     <div class="post-thumbnail">
-      <?php the_post_thumbnail('large'); ?>
+      <?php the_post_thumbnail( 'large', [
+        'fetchpriority' => 'high',
+        'decoding'      => 'async',
+      ] ); ?>
     </div>
-  <?php } ?>
+  <?php endif; ?>
 
   <div class="entry-content">
     <?php
