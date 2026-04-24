@@ -42,6 +42,14 @@
       }
       ?>
 
+      <button
+        data-dark-toggle
+        class="dark-mode-toggle"
+        aria-pressed="false"
+        aria-label="Switch to dark mode"
+        type="button"
+      ></button>
+
       <nav id="site-navigation" class="main-navigation">
         <?php
         wp_nav_menu(array(

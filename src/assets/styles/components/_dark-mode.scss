@@ -1,0 +1,40 @@
+/**
+ * Dark Mode Toggle
+ *
+ * Base styles only — customize per project.
+ * The button uses data-dark-toggle and toggles aria-pressed.
+ */
+
+.dark-mode-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background: none;
+  border: 1px solid var(--pattern-fg);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease;
+
+  &::before {
+    content: '○';
+    font-size: 0.875rem;
+    line-height: 1;
+    color: var(--color-black);
+  }
+
+  &[aria-pressed='true']::before {
+    content: '●';
+  }
+
+  &:hover {
+    border-color: currentColor;
+  }
+}
+
+.dark .dark-mode-toggle {
+  &::before {
+    color: $color-white;
+  }
+}
