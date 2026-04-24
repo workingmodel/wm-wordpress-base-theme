@@ -273,6 +273,27 @@ VITE_PORT=3000
 VITE_HMR_HOST=localhost   # Set to your local domain if using Valet/DDEV/Lando
 ```
 
+### Fonts
+
+The theme defaults to `Stack Sans Text` / `Stack Sans Headline` (WM's internal typeface) with `system-ui` as fallback. Replace with your own fonts in `src/assets/styles/config/_variables.scss`:
+
+**Option A — Self-hosted** (add to `src/assets/styles/base/_typography.scss`):
+```scss
+@font-face {
+  font-family: 'My Font';
+  src: url('../fonts/my-font.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+```
+
+**Option B — Google Fonts** (enqueue in `functions.php`):
+```php
+wp_enqueue_style('google-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap', [], null);
+```
+
+Then update `$font-stack-text` and `$font-stack-headline` in `_variables.scss`, and the `fontFamilies` array in `theme.json`.
+
 ### Design Tokens
 
 Edit tokens in two places — they're kept in sync:

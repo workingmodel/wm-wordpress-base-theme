@@ -20,8 +20,25 @@ $box-padding: 12.5px;
 $icon-padding: 20px;
 
 // Typography
-$font-stack-text: 'Stack Sans Text', sans-serif;
-$font-stack-headline: 'Stack Sans Headline', sans-serif;
+// ─── Font setup ──────────────────────────────────────────────────────────────
+// Option A — self-hosted: add @font-face rules in src/assets/styles/base/_typography.scss
+// Option B — Google Fonts: enqueue via wp_enqueue_style() in functions.php
+// Option C — system fonts: replace the values below with a system stack
+//
+// Example @font-face (Option A):
+//   @font-face {
+//     font-family: 'Stack Sans Text';
+//     src: url('../fonts/stack-sans-text.woff2') format('woff2');
+//     font-weight: 100 900;
+//     font-display: swap;
+//   }
+//
+// Example Google Fonts (Option B, in functions.php):
+//   wp_enqueue_style('google-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap', [], null);
+//
+// Then update $font-stack-text and $font-stack-headline below.
+$font-stack-text: 'Stack Sans Text', system-ui, sans-serif;
+$font-stack-headline: 'Stack Sans Headline', system-ui, sans-serif;
 
 $font-weight-light: 200;
 $font-weight-regular: 400;
