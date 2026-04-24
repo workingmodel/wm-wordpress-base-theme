@@ -17,6 +17,16 @@ warn() { echo -e "${YELLOW}!${RESET} $1"; }
 err()  { echo -e "${RED}✗${RESET} $1" >&2; }
 hr()   { echo -e "${CYAN}────────────────────────────────────────────${RESET}"; }
 
+# Portable in-place sed — no .bak files on macOS or Linux.
+sed_inplace() {
+  local pattern="$1" file="$2"
+  if [[ "$OSTYPE" == "darwin"* ]]; then
+    sed -i '' "$pattern" "$file"
+  else
+    sed -i "$pattern" "$file"
+  fi
+}
+
 # ─── Banner ─────────────────────────────────────────────────────────────────
 echo ""
 echo -e "${BOLD}WM WordPress Base Theme — Setup${RESET}"
@@ -79,11 +89,8 @@ if [[ -n "$PROJECT_NAME" && -n "$PROJECT_SLUG" ]]; then
 
   STYLE="$THEME_DIR/style.css"
   if [[ -f "$STYLE" ]]; then
-    # Replace Theme Name
-    sed -i.bak "s/^Theme Name: .*/Theme Name: $PROJECT_NAME/" "$STYLE"
-    # Replace Text Domain
-    sed -i.bak "s/^Text Domain: .*/Text Domain: $PROJECT_SLUG/" "$STYLE"
-    rm -f "$STYLE.bak"
+    sed_inplace "s/^Theme Name: .*/Theme Name: $PROJECT_NAME/" "$STYLE"
+    sed_inplace "s/^Text Domain: .*/Text Domain: $PROJECT_SLUG/" "$STYLE"
     ok "Updated style.css (Theme Name + Text Domain)"
   else
     warn "style.css not found — skipping rename"
@@ -92,16 +99,14 @@ if [[ -n "$PROJECT_NAME" && -n "$PROJECT_SLUG" ]]; then
   info "Updating text domain in functions.php..."
   FUNCTIONS="$THEME_DIR/functions.php"
   if [[ -f "$FUNCTIONS" ]]; then
-    sed -i.bak "s/'wm-base-theme'/'$PROJECT_SLUG'/g" "$FUNCTIONS"
-    rm -f "$FUNCTIONS.bak"
+    sed_inplace "s/'wm-base-theme'/'$PROJECT_SLUG'/g" "$FUNCTIONS"
     ok "Updated functions.php text domain"
   fi
 
   info "Renaming package name in package.json..."
   PKG="$THEME_DIR/package.json"
   if [[ -f "$PKG" ]]; then
-    sed -i.bak "s/\"name\": \"wm-wp-base-theme\"/\"name\": \"$PROJECT_SLUG\"/" "$PKG"
-    rm -f "$PKG.bak"
+    sed_inplace "s/\"name\": \"wm-wp-base-theme\"/\"name\": \"$PROJECT_SLUG\"/" "$PKG"
     ok "Updated package.json name"
   fi
 fi
