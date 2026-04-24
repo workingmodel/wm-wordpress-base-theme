@@ -96,7 +96,8 @@ Then copy the theme folder to `wp-content/themes/` and activate it in WordPress.
 │   │   ├── schema.php            # Schema.org / JSON-LD output
 │   │   ├── react-islands.php     # React island PHP helper
 │   │   ├── performance.php       # Core Web Vitals defaults
-│   │   └── breadcrumbs.php       # Native PHP breadcrumbs
+│   │   ├── breadcrumbs.php       # Native PHP breadcrumbs
+│   │   └── customizer.php        # WordPress Customizer options
 │   ├── lib/
 │   │   └── utils.ts              # cn(), debounce(), formatDate()
 │   ├── templates/
@@ -108,6 +109,8 @@ Then copy the theme folder to `wp-content/themes/` and activate it in WordPress.
 ├── functions.php
 ├── style.css
 ├── page.php                      # Page template with ACF page builder loop
+├── CHANGELOG.md                  # Version history
+├── .wp-env.json                  # Docker-based local WordPress config
 └── .env.example                  # Environment variable reference
 ```
 
@@ -154,11 +157,40 @@ Both generate a full label set and sensible defaults. Pass an optional `$args` a
 
 Add `WooCommerce` and the theme is ready. Template overrides in `woocommerce/` cover the shop archive, single product, cart, and checkout — all with WC hooks intact. Styles are disabled by default so the theme's CSS takes full control.
 
+### Mobile Navigation
+
+The header includes a fully-accessible mobile drawer built with GSAP:
+
+- Hamburger button (`nav-toggle`) with animated → × transition via CSS
+- Drawer slides in from the right (`x: '100%' → '0%'`, 0.35s `power3.out`)
+- Focus trap cycles through all focusable elements within the open drawer
+- Closes on Escape, overlay click, or any nav link click; returns focus to the trigger
+- `aria-expanded` / `aria-hidden` / `aria-controls` wired throughout
+
 ### Dark Mode
 
 A dark mode toggle is included in the header. It reads `prefers-color-scheme` on first visit, then persists to `localStorage`. All CSS custom properties support both modes via the `.dark` class on `<html>`.
 
 Toggle additional buttons anywhere by adding `data-dark-toggle` to any element.
+
+### WordPress Customizer
+
+Theme options live under **Appearance → Customize → Theme Options**:
+
+| Section | Settings |
+|---|---|
+| Brand | Accent colour (live preview via `postMessage`) |
+| Contact | Phone, email, address |
+| Social Links | Instagram, LinkedIn, X/Twitter, Facebook, YouTube |
+| Footer | Copyright text |
+
+Helper functions for templates:
+
+```php
+wm_get_contact( 'phone' );          // → escaped phone string
+wm_get_social( 'instagram' );       // → escaped URL
+wm_get_footer_text();               // → wp_kses_post'd copyright text
+```
 
 ### React Islands
 
@@ -219,6 +251,18 @@ animateOnScroll('.my-element', { opacity: 1, y: 0, duration: 0.8 });
 ---
 
 ## Configuration
+
+### Local Development with wp-env
+
+The theme ships with a `.wp-env.json` for zero-dependency local WordPress via Docker:
+
+```bash
+npm run env:start   # start WordPress at http://localhost:8888
+npm run env:stop    # stop containers
+npm run env:clean   # clean environment (resets DB)
+```
+
+Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/) and `@wordpress/env` (`npm i -g @wordpress/env` or use `npx`). WordPress runs PHP 8.2 with `WP_DEBUG` enabled and the theme pre-mapped to `wp-content/themes/wm-base-theme`.
 
 ### Environment Variables
 
