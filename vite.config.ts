@@ -18,6 +18,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'src/assets/scripts/main.ts'),
         admin: resolve(__dirname, 'src/assets/scripts/admin.ts'),
+        islands: resolve(__dirname, 'src/assets/scripts/islands.ts'),
         styles: resolve(__dirname, 'src/assets/styles/main.scss')
       },
       output: {
