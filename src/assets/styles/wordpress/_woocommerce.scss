@@ -1,0 +1,247 @@
+/**
+ * WooCommerce Styles
+ *
+ * Base styling for WooCommerce templates. WC's default stylesheet is
+ * disabled in src/inc/woocommerce-setup.php so all styling lives here.
+ */
+
+// ─── Archive / Shop ──────────────────────────────────────────────────────────
+
+.wm-wc-archive {
+  .woocommerce-result-count {
+    font-family: $font-stack-text;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+  }
+
+  .woocommerce-ordering {
+    margin-bottom: 1.5rem;
+
+    select {
+      width: auto;
+    }
+  }
+
+  ul.products {
+    display: grid;
+    gap: 2rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+
+  li.product {
+    display: flex;
+    flex-direction: column;
+
+    a img {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .woocommerce-loop-product__title {
+      font-family: $font-stack-headline;
+      font-size: 1.125rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .price {
+      font-family: $font-stack-text;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .button {
+      margin-top: auto;
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background-color: $color-black;
+      color: $color-white;
+      font-family: $font-stack-headline;
+      border: 1px solid $color-black;
+      cursor: pointer;
+      text-align: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+
+      &:hover {
+        background-color: transparent;
+        color: $color-black;
+      }
+    }
+  }
+}
+
+// ─── Single Product ──────────────────────────────────────────────────────────
+
+.wm-wc-single {
+  .product {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+
+    @media (min-width: $breakpoint-md) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .woocommerce-product-gallery {
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  .summary {
+    .product_title {
+      font-family: $font-stack-headline;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      margin-bottom: 1rem;
+    }
+
+    .price {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .woocommerce-product-details__short-description {
+      margin-bottom: 1.5rem;
+      font-family: $font-stack-text;
+      line-height: 1.6;
+    }
+
+    .cart {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .single_add_to_cart_button {
+      padding: 0.75rem 2rem;
+      background-color: $color-black;
+      color: $color-white;
+      font-family: $font-stack-headline;
+      border: 1px solid $color-black;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+
+      &:hover {
+        background-color: transparent;
+        color: $color-black;
+      }
+    }
+  }
+}
+
+// ─── Cart ─────────────────────────────────────────────────────────────────────
+
+.wm-wc-cart {
+  .wm-wc-cart__table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+
+    th, td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      text-align: left;
+      font-family: $font-stack-text;
+    }
+
+    th {
+      font-family: $font-stack-headline;
+    }
+
+    .product-thumbnail img {
+      width: 80px;
+      height: auto;
+    }
+  }
+
+  .coupon {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+
+    input {
+      width: auto;
+      flex: 1;
+      min-width: 160px;
+    }
+  }
+
+  .cart-collaterals {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .cart_totals {
+    min-width: 320px;
+
+    h2 {
+      font-family: $font-stack-headline;
+      margin-bottom: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+
+      td, th {
+        padding: 0.75rem 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        font-family: $font-stack-text;
+      }
+    }
+
+    .wc-proceed-to-checkout .checkout-button {
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      background-color: $color-black;
+      color: $color-white;
+      font-family: $font-stack-headline;
+      border: 1px solid $color-black;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+
+      &:hover {
+        background-color: transparent;
+        color: $color-black;
+      }
+    }
+  }
+}
+
+// ─── Dark mode ────────────────────────────────────────────────────────────────
+
+.dark {
+  .wm-wc-archive li.product .button,
+  .wm-wc-single .single_add_to_cart_button,
+  .wm-wc-cart .wc-proceed-to-checkout .checkout-button {
+    background-color: $color-white;
+    color: $color-black;
+    border-color: $color-white;
+
+    &:hover {
+      background-color: transparent;
+      color: $color-white;
+    }
+  }
+
+  .wm-wc-cart .wm-wc-cart__table th,
+  .wm-wc-cart .wm-wc-cart__table td,
+  .wm-wc-cart .cart_totals table td,
+  .wm-wc-cart .cart_totals table th {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+}
