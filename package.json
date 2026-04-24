@@ -5,6 +5,7 @@
   "author": "Working Model Inc",
   "license": "MIT",
   "scripts": {
+    "setup": "bash bin/setup.sh",
     "env:start": "wp-env start",
     "env:stop": "wp-env stop",
     "env:clean": "wp-env clean",

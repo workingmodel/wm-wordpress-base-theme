@@ -1,10 +1,12 @@
 /**
  * Animation Initialization
- * 
+ *
  * Sets up all scroll-triggered and interactive animations.
  */
 
 import { animateOnScroll, gsap, ScrollTrigger } from '../gsap/init';
+
+export { animateOnScroll };
 
 /**
  * Initialize all animations
@@ -31,15 +33,19 @@ export function initAnimations(): void {
 function initFadeInAnimations(): void {
   const elements = document.querySelectorAll('.fade-in-on-scroll');
 
-  elements.forEach((element) => {
-    animateOnScroll(element, {
-      opacity: 1,
-      y: 0,
-      duration: 0.8,
-      ease: 'power2.out',
-    }, {
-      start: 'top 85%',
-    });
+  elements.forEach(element => {
+    animateOnScroll(
+      element,
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        ease: 'power2.out',
+      },
+      {
+        start: 'top 85%',
+      }
+    );
 
     // Set initial state
     gsap.set(element, { opacity: 0, y: 30 });
@@ -52,7 +58,7 @@ function initFadeInAnimations(): void {
 function initParallaxEffects(): void {
   const elements = document.querySelectorAll('.parallax');
 
-  elements.forEach((element) => {
+  elements.forEach(element => {
     ScrollTrigger.create({
       trigger: element,
       start: 'top bottom',
@@ -65,4 +71,3 @@ function initParallaxEffects(): void {
     });
   });
 }
-
