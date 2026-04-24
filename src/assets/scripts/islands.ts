@@ -36,12 +36,29 @@ document.addEventListener('DOMContentLoaded', () => {
 
   islands.forEach(async (el) => {
     const name = el.dataset.island;
-    if (!name || !registry[name]) return;
+    if (!name) return;
 
+    if (!registry[name]) {
+      console.warn(`[WM Islands] No component registered for "${name}".`);
+      return;
+    }
+
+    let props: IslandProps = {};
     const rawProps = el.dataset.props;
-    const props: IslandProps = rawProps ? (JSON.parse(rawProps) as IslandProps) : {};
+    if (rawProps) {
+      try {
+        props = JSON.parse(rawProps) as IslandProps;
+      } catch {
+        console.error(`[WM Islands] Failed to parse props for "${name}":`, rawProps);
+        return;
+      }
+    }
 
-    const { default: Component } = await registry[name]();
-    createRoot(el).render(React.createElement(Component, props));
+    try {
+      const { default: Component } = await registry[name]();
+      createRoot(el).render(React.createElement(Component, props));
+    } catch (err) {
+      console.error(`[WM Islands] Failed to mount "${name}":`, err);
+    }
   });
 });
