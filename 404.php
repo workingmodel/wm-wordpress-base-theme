@@ -8,7 +8,7 @@
 get_header();
 ?>
 
-<main id="main" class="site-main">
+<main id="main-content" class="site-main">
   <div class="container">
     <section class="error-404 not-found">
       <header class="page-header">

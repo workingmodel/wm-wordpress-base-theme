@@ -8,7 +8,7 @@
 get_header();
 ?>
 
-<main id="main" class="site-main">
+<main id="main-content" class="site-main">
   <div class="container">
     <header class="page-header">
       <h1 class="page-title">
