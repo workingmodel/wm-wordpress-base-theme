@@ -6,6 +6,55 @@
  */
 
 /**
+ * Register widget areas (sidebars).
+ */
+function wm_register_widgets(): void {
+  $areas = array(
+    array(
+      'name'          => __( 'Primary Sidebar', 'wm-base-theme' ),
+      'id'            => 'sidebar-primary',
+      'description'   => __( 'Add widgets to the primary sidebar.', 'wm-base-theme' ),
+      'before_widget' => '<section id="%1$s" class="widget %2$s">',
+      'after_widget'  => '</section>',
+      'before_title'  => '<h3 class="widget-title">',
+      'after_title'   => '</h3>',
+    ),
+    array(
+      'name'          => __( 'Footer — Column 1', 'wm-base-theme' ),
+      'id'            => 'footer-1',
+      'description'   => __( 'First footer widget column.', 'wm-base-theme' ),
+      'before_widget' => '<section id="%1$s" class="widget %2$s">',
+      'after_widget'  => '</section>',
+      'before_title'  => '<h4 class="widget-title">',
+      'after_title'   => '</h4>',
+    ),
+    array(
+      'name'          => __( 'Footer — Column 2', 'wm-base-theme' ),
+      'id'            => 'footer-2',
+      'description'   => __( 'Second footer widget column.', 'wm-base-theme' ),
+      'before_widget' => '<section id="%1$s" class="widget %2$s">',
+      'after_widget'  => '</section>',
+      'before_title'  => '<h4 class="widget-title">',
+      'after_title'   => '</h4>',
+    ),
+    array(
+      'name'          => __( 'Footer — Column 3', 'wm-base-theme' ),
+      'id'            => 'footer-3',
+      'description'   => __( 'Third footer widget column.', 'wm-base-theme' ),
+      'before_widget' => '<section id="%1$s" class="widget %2$s">',
+      'after_widget'  => '</section>',
+      'before_title'  => '<h4 class="widget-title">',
+      'after_title'   => '</h4>',
+    ),
+  );
+
+  foreach ( $areas as $area ) {
+    register_sidebar( $area );
+  }
+}
+add_action( 'widgets_init', 'wm_register_widgets' );
+
+/**
  * Get theme asset URL
  *
  * @param string $path Asset path relative to dist directory.
