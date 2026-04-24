@@ -16,6 +16,10 @@
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
+<a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-black focus:text-white">
+  <?php esc_html_e('Skip to content', 'wm-base-theme'); ?>
+</a>
+
 <div id="page" class="site">
   <?php
   // Left and right background gutters with diagonal stripe patterns

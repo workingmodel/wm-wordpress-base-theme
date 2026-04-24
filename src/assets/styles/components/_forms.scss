@@ -2,12 +2,27 @@
  * Form Styles
  */
 
-input[type="text"],
-input[type="email"],
-input[type="password"],
-input[type="search"],
-input[type="url"],
-input[type="tel"],
+// Field layout
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-row {
+  display: grid;
+  gap: 1.25rem;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+// Base inputs
+input[type='text'],
+input[type='email'],
+input[type='password'],
+input[type='search'],
+input[type='url'],
+input[type='tel'],
 textarea,
 select {
   width: 100%;
@@ -16,15 +31,30 @@ select {
   font-size: 1rem;
   border: 1px solid var(--pattern-fg);
   background-color: $color-white;
-  transition: border-color 0.3s ease;
-  
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+  appearance: none;
+
   &:focus {
     outline: none;
     border-color: $color-black;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.1);
   }
-  
+
   &::placeholder {
-    color: rgba(0, 0, 0, 0.5);
+    color: rgba(0, 0, 0, 0.4);
+  }
+
+  // Error state
+  &.has-error {
+    border-color: #c0392b;
+    background-color: #fff8f8;
+
+    &:focus {
+      border-color: #c0392b;
+      box-shadow: 0 0 0 2px rgba(192, 57, 43, 0.15);
+    }
   }
 }
 
@@ -33,10 +63,116 @@ textarea {
   min-height: 120px;
 }
 
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23000' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.5rem;
+  cursor: pointer;
+}
+
 label {
   display: block;
   margin-bottom: 0.5rem;
   font-family: $font-stack-headline;
   font-weight: $font-weight-regular;
+
+  .required {
+    color: #c0392b;
+    margin-left: 0.2rem;
+  }
 }
 
+// Field error message
+.field-error {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.875rem;
+  color: #c0392b;
+  font-family: $font-stack-text;
+}
+
+// Submit button
+button[type='submit'],
+input[type='submit'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 2rem;
+  background-color: $color-black;
+  color: $color-white;
+  font-family: $font-stack-headline;
+  font-size: 1rem;
+  border: 1px solid $color-black;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background-color: transparent;
+    color: $color-black;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+// Form-level status messages
+.form-success,
+.form-error {
+  padding: 0.875rem 1rem;
+  margin-bottom: 1.25rem;
+  font-family: $font-stack-text;
+  font-size: 0.9375rem;
+  border: 1px solid;
+}
+
+.form-success {
+  background-color: #f0faf4;
+  border-color: #27ae60;
+  color: #1a6e3c;
+}
+
+.form-error {
+  background-color: #fff8f8;
+  border-color: #c0392b;
+  color: #7b1a10;
+}
+
+// Dark mode
+.dark {
+  input[type='text'],
+  input[type='email'],
+  input[type='password'],
+  input[type='search'],
+  input[type='url'],
+  input[type='tel'],
+  textarea,
+  select {
+    background-color: transparent;
+    color: $color-white;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    &.has-error {
+      background-color: rgba(192, 57, 43, 0.1);
+    }
+  }
+
+  button[type='submit'],
+  input[type='submit'] {
+    background-color: $color-white;
+    color: $color-black;
+    border-color: $color-white;
+
+    &:hover:not(:disabled) {
+      background-color: transparent;
+      color: $color-white;
+    }
+  }
+}

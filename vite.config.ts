@@ -47,13 +47,13 @@ export default defineConfig({
   },
   server: {
     host: 'localhost',
-    port: 3000,
+    port: parseInt(process.env.VITE_PORT ?? '3000'),
     strictPort: false,
     hmr: {
       protocol: 'ws',
-      host: 'localhost',
-      port: 3000
-    }
+      host: process.env.VITE_HMR_HOST ?? 'localhost',
+      port: parseInt(process.env.VITE_PORT ?? '3000'),
+    },
   }
 });
 

@@ -51,12 +51,35 @@ function wm_theme_setup() {
 add_action('after_setup_theme', 'wm_theme_setup');
 
 /**
+ * Load and cache the Vite asset manifest.
+ * Cached in a transient keyed by file modification time — auto-invalidates on rebuild.
+ */
+function wm_get_manifest(): ?array {
+  $manifest_path = WM_THEME_PATH . '/dist/.vite/manifest.json';
+
+  if (!file_exists($manifest_path)) {
+    return null;
+  }
+
+  $mtime = filemtime($manifest_path);
+  $cache_key = 'wm_manifest_' . $mtime;
+  $cached = get_transient($cache_key);
+
+  if ($cached !== false) {
+    return $cached;
+  }
+
+  $manifest = json_decode(file_get_contents($manifest_path), true);
+  set_transient($cache_key, $manifest, DAY_IN_SECONDS);
+
+  return $manifest;
+}
+
+/**
  * Enqueue scripts and styles
  */
 function wm_enqueue_assets() {
-  // Get manifest for versioned assets
-  $manifest_path = WM_THEME_PATH . '/dist/.vite/manifest.json';
-  $manifest = file_exists($manifest_path) ? json_decode(file_get_contents($manifest_path), true) : null;
+  $manifest = wm_get_manifest();
 
   // Enqueue main stylesheet
   if ($manifest) {
@@ -122,8 +145,7 @@ add_action('wp_enqueue_scripts', 'wm_enqueue_assets');
  * Enqueue admin assets
  */
 function wm_enqueue_admin_assets($hook) {
-  $manifest_path = WM_THEME_PATH . '/dist/.vite/manifest.json';
-  $manifest = file_exists($manifest_path) ? json_decode(file_get_contents($manifest_path), true) : null;
+  $manifest = wm_get_manifest();
 
   if ($manifest && isset($manifest['src/assets/scripts/admin.ts'])) {
     $js_file = $manifest['src/assets/scripts/admin.ts'];

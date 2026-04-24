@@ -7,10 +7,13 @@
 /**
  * Initialize form functionality
  */
+const formControllers = new WeakMap<HTMLFormElement, AbortController>();
+
 export function initForms(): void {
   const forms = document.querySelectorAll('form[data-wm-form]');
 
   forms.forEach((form) => {
+    form.setAttribute('aria-live', 'polite');
     form.addEventListener('submit', handleFormSubmit);
   });
 
@@ -104,7 +107,19 @@ function clearFieldError(e: Event): void {
  * Submit form via AJAX
  */
 function submitForm(form: HTMLFormElement): void {
+  if (typeof window.wmTheme === 'undefined' || !window.wmTheme?.nonce) {
+    showFormError(form, 'Security token missing. Please refresh and try again.');
+    return;
+  }
+
+  // Cancel any in-flight request for this form
+  formControllers.get(form)?.abort();
+  const controller = new AbortController();
+  formControllers.set(form, controller);
+
   const formData = new FormData(form);
+  formData.append('_wpnonce', window.wmTheme.nonce);
+
   const submitButton = form.querySelector('button[type="submit"]') as HTMLButtonElement;
 
   if (submitButton) {
@@ -112,11 +127,11 @@ function submitForm(form: HTMLFormElement): void {
     submitButton.textContent = 'Submitting...';
   }
 
-  // Use WordPress AJAX if available
-  if (typeof window.wmTheme !== 'undefined' && window.wmTheme?.ajaxUrl) {
+  if (window.wmTheme?.ajaxUrl) {
     fetch(window.wmTheme.ajaxUrl, {
       method: 'POST',
       body: formData,
+      signal: controller.signal,
     })
       .then((response) => response.json())
       .then((data) => {
@@ -127,6 +142,7 @@ function submitForm(form: HTMLFormElement): void {
         }
       })
       .catch((error) => {
+        if ((error as Error).name === 'AbortError') return;
         showFormError(form, 'Network error. Please try again.');
         console.error('Form submission error:', error);
       })
